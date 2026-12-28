@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>English Top-Flight Football (1888–2027)</title>
   <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
   <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
@@ -37,7 +37,10 @@
       border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 6px; font-size: 0.8rem;
       justify-content: space-between; align-items: center;
     }
-    .filter-badge button { background: none; border: none; color: #fbbf24; cursor: pointer; font-weight: bold; }
+    .filter-badge button { background: none; border: none; color: #fbbf24; cursor: pointer; font-weight: bold; min-width: 44px; min-height: 44px; padding: 0 10px; }
+    .hud-toggle { display: none; }
+    .hud-panel.collapsed .changes-box { display: none; }
+    button { touch-action: manipulation; }
 
     /* Bottom Timeline Controls */
     .controls-bar {
@@ -57,15 +60,42 @@
       border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer;
     }
     button.btn-ghost:hover { background: rgba(255,255,255,0.16); }
-    input[type="range"] { flex: 1; accent-color: #fbbf24; cursor: pointer; height: 6px; }
+    input[type="range"] { flex: 1; min-width: 0; cursor: pointer; -webkit-appearance: none; appearance: none; background: transparent; height: 44px; touch-action: manipulation; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #3f4c63; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #fbbf24; border: 2px solid #090d16; margin-top: -11px; cursor: pointer; }
+    input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: #3f4c63; }
+    input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fbbf24; border: 2px solid #090d16; cursor: pointer; }
     .eras { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .eras span { font-size: 0.72rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+    .eras span { font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+    #clubCard { display: none; align-items: center; justify-content: space-between; gap: 12px; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 10px; padding: 6px 6px 6px 14px; }
+    #clubCard.show { display: flex; }
+    #clubCardName { color: #fbbf24; font-weight: 700; font-size: 0.95rem; }
+    #clubCardMeta { color: #cbd5e1; font-size: 0.8rem; margin-top: 2px; }
+    #clubCard button { min-width: 44px; min-height: 44px; flex: 0 0 auto; }
 
     /* Tooltip */
     #tooltip {
       position: absolute; pointer-events: none; z-index: 20; display: none;
       background: rgba(9, 13, 22, 0.94); border: 1px solid rgba(251, 191, 36, 0.4);
       padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    }
+
+    @media (max-width: 640px), (max-height: 500px) {
+      .hud-panel { top: calc(12px + env(safe-area-inset-top)); left: 12px; right: 12px; width: auto; padding: 12px 16px; }
+      .hud-toggle { display: flex; align-items: center; justify-content: center; position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; font-size: 1rem; cursor: pointer; touch-action: manipulation; }
+      .subtitle { display: none; }
+      .season-title { font-size: 1.65rem; padding-right: 52px; }
+      .stats-row { font-size: 0.82rem; padding-top: 8px; }
+      .changes-box { max-height: none; overflow: visible; font-size: 0.85rem; }
+      .controls-bar { left: 12px; right: 12px; width: auto; transform: none; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 12px; }
+      .controls-top { gap: 10px; }
+      button.btn { min-height: 44px; padding: 10px 16px; }
+      button.btn-ghost { min-height: 44px; padding: 10px 14px; font-size: 0.82rem; }
+      .eras { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+      .eras::-webkit-scrollbar { display: none; }
+      .eras span { display: none; }
+      .eras .btn-ghost { flex: 0 0 auto; white-space: nowrap; }
+      #clubCardMeta { font-size: 0.82rem; }
     }
   </style>
 </head>
@@ -74,8 +104,9 @@
 <div id="map"></div>
 <div id="tooltip"></div>
 
-<div class="hud-panel">
+<div class="hud-panel" id="hudPanel">
   <div class="subtitle">English Top-Flight Lights</div>
+  <button class="hud-toggle" id="hudToggle" onclick="toggleHud()" aria-label="Toggle details" aria-expanded="true">▾</button>
   <div class="season-title" id="seasonLabel">1888–89</div>
   <div class="war-banner" id="warBanner">League Suspended (World War)</div>
   <div class="filter-badge" id="filterBadge">
@@ -90,6 +121,13 @@
 </div>
 
 <div class="controls-bar">
+  <div id="clubCard">
+    <div>
+      <div id="clubCardName"></div>
+      <div id="clubCardMeta"></div>
+    </div>
+    <button class="btn-ghost" onclick="clearFilter()" aria-label="Close club details">✕</button>
+  </div>
   <div class="controls-top">
     <button class="btn" id="playBtn" onclick="togglePlay()">▶ Play</button>
     <input type="range" id="yearSlider" min="1888" max="2026" value="1888" oninput="setYear(parseInt(this.value))" />
@@ -114,17 +152,23 @@
   let speedMs = 450;
   let speedLabel = "1x";
   let isolatedClub = null;
+  let deckClubClickAt = 0;
 
   const WWI_YEARS = [1915, 1916, 1917, 1918];
   const WWII_YEARS = [1939, 1940, 1941, 1942, 1943, 1944, 1945];
 
+  function isCompactViewport() {
+    return window.matchMedia('(max-width: 640px), (max-height: 500px)').matches;
+  }
+
   // Initialize MapLibre (Carto Dark Matter No Labels)
+  const compactAtLoad = isCompactViewport();
   const map = new maplibregl.Map({
     container: 'map',
     style: 'https://basemaps.cartocdn.com/gl/dark-matter-nolabels-gl-style/style.json',
-    center: [-1.6, 52.85],
-    zoom: 6.1,
-    pitch: 20,
+    center: compactAtLoad ? [-1.9, 52.85] : [-1.6, 52.85],
+    zoom: compactAtLoad ? 5.2 : 6.1,
+    pitch: compactAtLoad ? 0 : 20,
     attributionControl: false
   });
 
@@ -133,6 +177,15 @@
     layers: []
   });
   map.addControl(deckOverlay);
+
+  if (compactAtLoad) {
+    document.getElementById('hudPanel').classList.add('collapsed');
+    updateHudToggle();
+  }
+
+  map.on('click', () => {
+    if (Date.now() - deckClubClickAt > 300 && isolatedClub) clearFilter();
+  });
 
   // Load England & Wales Boundary Outline + Clubs Dataset
   Promise.all([
@@ -151,7 +204,17 @@
         })
       };
     }
-    renderYear(1888);
+    if (isCompactViewport()) {
+      if (window.innerHeight <= 500 && window.innerWidth > window.innerHeight) {
+        map.jumpTo({ center: [-1.9, 52.0], zoom: 5.15 });
+      } else {
+        map.fitBounds([[-5.0, 50.6], [1.8, 55.15]], {
+          padding: { top: 150, bottom: 165, left: 24, right: 24 },
+          duration: 0
+        });
+      }
+    }
+    renderYear(currentYear);
   }).catch(() => {
     document.getElementById('changesBox').innerHTML =
       `<span style="color:#f87171">Error loading clubs.json. Run build_data.py and serve via a local HTTP server.</span>`;
@@ -202,6 +265,8 @@
 
     updateHudChanges(yr, activeClubs, war);
     updateDeckLayers(activeClubs, war);
+    const selected = activeClubs.find(c => c.club === isolatedClub);
+    if (selected) showClubCard(selected);
   }
 
   function updateHudChanges(yr, activeClubs, war) {
@@ -280,9 +345,11 @@
       onHover: handleHover,
       onClick: info => {
         if (info.object) {
+          deckClubClickAt = Date.now();
           isolatedClub = (isolatedClub === info.object.club) ? null : info.object.club;
           document.getElementById('filterBadge').style.display = isolatedClub ? 'flex' : 'none';
           document.getElementById('filterName').textContent = isolatedClub || '';
+          if (isolatedClub) showClubCard(info.object); else hideClubCard();
           renderYear(currentYear);
         }
       }
@@ -321,16 +388,39 @@
     }
     const seasonsUpToNow = object.seasons.filter(s => s <= currentYear).length;
     tooltip.style.display = 'block';
-    tooltip.style.left = `${x + 14}px`;
-    tooltip.style.top = `${y + 14}px`;
+    tooltip.style.left = `${Math.max(8, Math.min(x + 14, window.innerWidth - 190))}px`;
+    tooltip.style.top = `${Math.max(8, Math.min(y + 14, window.innerHeight - 90))}px`;
     tooltip.innerHTML = `<strong style="color:#fbbf24">${object.club}</strong><br/>
       <span style="color:#94a3b8">${object.stadium}</span><br/>
       Top-flight seasons by ${currentYear}: <b>${seasonsUpToNow}</b>`;
   }
 
+  function showClubCard(clubObj) {
+    const seasonsUpToNow = clubObj.seasons.filter(s => s <= currentYear).length;
+    document.getElementById('clubCardName').textContent = clubObj.club;
+    document.getElementById('clubCardMeta').textContent = `${clubObj.stadium} · ${seasonsUpToNow} top-flight seasons by ${currentYear}`;
+    document.getElementById('clubCard').classList.add('show');
+  }
+
+  function hideClubCard() {
+    document.getElementById('clubCard').classList.remove('show');
+  }
+
+  function updateHudToggle() {
+    const collapsed = document.getElementById('hudPanel').classList.contains('collapsed');
+    document.getElementById('hudToggle').textContent = collapsed ? '▸' : '▾';
+    document.getElementById('hudToggle').setAttribute('aria-expanded', String(!collapsed));
+  }
+
+  function toggleHud() {
+    document.getElementById('hudPanel').classList.toggle('collapsed');
+    updateHudToggle();
+  }
+
   function clearFilter() {
     isolatedClub = null;
     document.getElementById('filterBadge').style.display = 'none';
+    hideClubCard();
     renderYear(currentYear);
   }
 
