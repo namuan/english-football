@@ -2,6 +2,26 @@
 
 An interactive, year-by-year geospatial visualization of every club to play in the English top flight from the inaugural 1888–89 Football League season through the 2026–27 Premier League season.
 
+**▶ Live site:** https://namuan.github.io/english-football/
+
+## Screenshots
+
+![1888–89: the 12 founding clubs](screenshots/01-1888-founding.png)
+
+*1888–89 — the 12 founding clubs*
+
+![1992–93: the first Premier League season, 22 clubs](screenshots/02-premier-league-1992.png)
+
+*1992–93 — the first Premier League season (22 clubs)*
+
+![2026–27: 20 Premier League clubs](screenshots/03-current-2026-27.png)
+
+*2026–27 — the current 20-club Premier League*
+
+<img src="screenshots/04-mobile.png" alt="Mobile view (iPhone)" width="320">
+
+*Mobile (iPhone)*
+
 ## Quick Start
 
 This project uses [`uv`](https://docs.astral.sh/uv/) for dependency management.
