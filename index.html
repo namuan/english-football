@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Top-Flight Football (1888–2027)</title>
+  <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+  <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/deck.gl@8.9.33/dist.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #05070b; color: #f1f5f9; overflow: hidden; }
+    #map { position: absolute; inset: 0; width: 100vw; height: 100vh; }
+
+    /* Top Left HUD */
+    .hud-panel {
+      position: absolute; top: 20px; left: 20px; z-index: 10;
+      background: rgba(10, 14, 22, 0.86); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;
+      padding: 18px 22px; width: 330px; box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+    }
+    .season-title { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; color: #fbbf24; line-height: 1.1; }
+    .subtitle { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; margin-bottom: 12px; }
+    .stats-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .stat-val { font-weight: 700; color: #fff; }
+    .changes-box { margin-top: 10px; font-size: 0.78rem; line-height: 1.45; color: #cbd5e1; max-height: 125px; overflow-y: auto; }
+    .promoted { color: #34d399; }
+    .relegated { color: #f87171; }
+    .relocated { color: #60a5fa; }
+    .war-banner {
+      margin-top: 10px; padding: 6px 10px; background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 6px;
+      color: #fca5a5; font-size: 0.78rem; font-weight: 600; display: none;
+    }
+    .filter-badge {
+      display: none; margin-top: 10px; padding: 6px 10px; background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 6px; font-size: 0.8rem;
+      justify-content: space-between; align-items: center;
+    }
+    .filter-badge button { background: none; border: none; color: #fbbf24; cursor: pointer; font-weight: bold; }
+
+    /* Bottom Timeline Controls */
+    .controls-bar {
+      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10;
+      background: rgba(10, 14, 22, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px;
+      padding: 14px 22px; width: min(92vw, 780px); display: flex; flex-direction: column; gap: 10px;
+    }
+    .controls-top { display: flex; align-items: center; gap: 14px; }
+    button.btn {
+      background: #fbbf24; color: #090d16; border: none; border-radius: 8px;
+      padding: 7px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.15s;
+    }
+    button.btn:hover { background: #f59e0b; }
+    button.btn-ghost {
+      background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer;
+    }
+    button.btn-ghost:hover { background: rgba(255,255,255,0.16); }
+    input[type="range"] { flex: 1; accent-color: #fbbf24; cursor: pointer; height: 6px; }
+    .eras { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .eras span { font-size: 0.72rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Tooltip */
+    #tooltip {
+      position: absolute; pointer-events: none; z-index: 20; display: none;
+      background: rgba(9, 13, 22, 0.94); border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body>
+
+<div id="map"></div>
+<div id="tooltip"></div>
+
+<div class="hud-panel">
+  <div class="subtitle">English Top-Flight Lights</div>
+  <div class="season-title" id="seasonLabel">1888–89</div>
+  <div class="war-banner" id="warBanner">League Suspended (World War)</div>
+  <div class="filter-badge" id="filterBadge">
+    <span id="filterName">Club</span>
+    <button onclick="clearFilter()">✕ Clear</button>
+  </div>
+  <div class="stats-row">
+    <span>Active Clubs: <span class="stat-val" id="clubCount">12</span></span>
+    <span>Tier: <span class="stat-val" id="tierName">First Division</span></span>
+  </div>
+  <div class="changes-box" id="changesBox">Inaugural 12 founding members.</div>
+</div>
+
+<div class="controls-bar">
+  <div class="controls-top">
+    <button class="btn" id="playBtn" onclick="togglePlay()">▶ Play</button>
+    <input type="range" id="yearSlider" min="1888" max="2026" value="1888" oninput="setYear(parseInt(this.value))" />
+    <button class="btn-ghost" id="speedBtn" onclick="cycleSpeed()">1x</button>
+  </div>
+  <div class="eras">
+    <span>Jump to:</span>
+    <button class="btn-ghost" onclick="setYear(1888)">1888 Founding 12</button>
+    <button class="btn-ghost" onclick="setYear(1919)">1919 Post-WWI</button>
+    <button class="btn-ghost" onclick="setYear(1946)">1946 Post-WWII</button>
+    <button class="btn-ghost" onclick="setYear(1992)">1992 Premier League</button>
+    <button class="btn-ghost" onclick="setYear(2026)">2026–27 Current</button>
+  </div>
+</div>
+
+<script>
+  let clubsData = [];
+  let englandWalesGeoJson = null;
+  let currentYear = 1888;
+  let isPlaying = false;
+  let playInterval = null;
+  let speedMs = 450;
+  let speedLabel = "1x";
+  let isolatedClub = null;
+
+  const WWI_YEARS = [1915, 1916, 1917, 1918];
+  const WWII_YEARS = [1939, 1940, 1941, 1942, 1943, 1944, 1945];
+
+  // Initialize MapLibre (Carto Dark Matter No Labels)
+  const map = new maplibregl.Map({
+    container: 'map',
+    style: 'https://basemaps.cartocdn.com/gl/dark-matter-nolabels-gl-style/style.json',
+    center: [-1.6, 52.85],
+    zoom: 6.1,
+    pitch: 20,
+    attributionControl: false
+  });
+
+  const deckOverlay = new deck.MapboxOverlay({
+    interleaved: false,
+    layers: []
+  });
+  map.addControl(deckOverlay);
+
+  // Load England & Wales Boundary Outline + Clubs Dataset
+  Promise.all([
+    fetch('clubs.json').then(res => res.json()),
+    fetch('https://raw.githubusercontent.com/martinjc/UK-GeoJSON/master/json/administrative/gb/lad.json')
+      .then(res => res.json())
+      .catch(() => null)
+  ]).then(([clubs, ukGeo]) => {
+    clubsData = clubs;
+    if (ukGeo && ukGeo.features) {
+      englandWalesGeoJson = {
+        type: "FeatureCollection",
+        features: ukGeo.features.filter(f => {
+          const code = f.properties?.LAD13CD || "";
+          return code.startsWith("E") || code.startsWith("W");
+        })
+      };
+    }
+    renderYear(1888);
+  }).catch(() => {
+    document.getElementById('changesBox').innerHTML =
+      `<span style="color:#f87171">Error loading clubs.json. Run build_data.py and serve via a local HTTP server.</span>`;
+  });
+
+  function isWarYear(yr) {
+    return WWI_YEARS.includes(yr) || WWII_YEARS.includes(yr);
+  }
+
+  function getEffectiveSeason(yr) {
+    if (WWI_YEARS.includes(yr)) return 1914;
+    if (WWII_YEARS.includes(yr)) return 1938;
+    return yr;
+  }
+
+  function getVenueForYear(clubObj, yr) {
+    for (const v of clubObj.venues) {
+      if (yr >= v.from && yr <= v.to) return v;
+    }
+    return clubObj.venues[clubObj.venues.length - 1];
+  }
+
+  function renderYear(yr) {
+    currentYear = yr;
+    document.getElementById('yearSlider').value = yr;
+    const nextYrShort = String((yr + 1) % 100).padStart(2, '0');
+    document.getElementById('seasonLabel').textContent = `${yr}–${nextYrShort}`;
+    document.getElementById('tierName').textContent = yr >= 1992 ? "Premier League" : "First Division";
+
+    const war = isWarYear(yr);
+    const effectiveYr = getEffectiveSeason(yr);
+    document.getElementById('warBanner').style.display = war ? 'block' : 'none';
+
+    const activeClubs = clubsData
+      .filter(c => c.seasons.includes(effectiveYr))
+      .map(c => {
+        const venue = getVenueForYear(c, effectiveYr);
+        return {
+          ...c,
+          lat: venue.lat,
+          lng: venue.lng,
+          stadium: venue.stadium,
+          movedThisYear: !war && venue.from === yr && c.venues.length > 1
+        };
+      });
+
+    document.getElementById('clubCount').textContent = war ? "0 (Suspended)" : activeClubs.length;
+
+    updateHudChanges(yr, activeClubs, war);
+    updateDeckLayers(activeClubs, war);
+  }
+
+  function updateHudChanges(yr, activeClubs, war) {
+    const box = document.getElementById('changesBox');
+    if (yr === 1888) {
+      box.innerHTML = "Inaugural 12 founding members of the Football League.";
+      return;
+    }
+    if (war) {
+      box.innerHTML = WWI_YEARS.includes(yr)
+        ? "Official Football League suspended during World War I."
+        : "1939–40 season abandoned after 3 games due to World War II.";
+      return;
+    }
+
+    let prevYr = yr - 1;
+    if (yr === 1919) prevYr = 1914;
+    if (yr === 1946) prevYr = 1938;
+
+    const prevNames = new Set(clubsData.filter(c => c.seasons.includes(prevYr)).map(c => c.club));
+    const currNames = new Set(activeClubs.map(c => c.club));
+
+    const promoted = [...currNames].filter(x => !prevNames.has(x));
+    const relegated = [...prevNames].filter(x => !currNames.has(x));
+    const relocations = activeClubs.filter(c => c.movedThisYear);
+
+    let html = "";
+    if (promoted.length) html += `<div class="promoted">▲ Promoted/Elected: ${promoted.join(", ")}</div>`;
+    if (relegated.length) html += `<div class="relegated">▼ Relegated/Left: ${relegated.join(", ")}</div>`;
+    if (relocations.length) {
+      const moveText = relocations.map(c => `${c.club} (→ ${c.stadium})`).join(", ");
+      html += `<div class="relocated">🏟️ Stadium Move: ${moveText}</div>`;
+    }
+    if (!html) html = "No club membership or stadium changes.";
+    box.innerHTML = html;
+  }
+
+  function updateDeckLayers(activeClubs, war) {
+    const dimFactor = war ? 0.18 : 1.0;
+    const layers = [];
+
+    if (englandWalesGeoJson) {
+      layers.push(new deck.GeoJsonLayer({
+        id: 'england-wales-border',
+        data: englandWalesGeoJson,
+        stroked: true,
+        filled: true,
+        lineWidthMinPixels: 0.6,
+        getLineColor: [56, 189, 248, 35],
+        getFillColor: [15, 23, 42, 45],
+        pickable: false
+      }));
+    }
+
+    layers.push(new deck.ScatterplotLayer({
+      id: 'club-halos',
+      data: activeClubs,
+      pickable: true,
+      opacity: 1,
+      stroked: false,
+      filled: true,
+      radiusUnits: 'meters',
+      getPosition: d => [d.lng, d.lat],
+      getRadius: d => (isolatedClub && isolatedClub !== d.club) ? 4000 : 16500,
+      getFillColor: d => {
+        if (isolatedClub && isolatedClub !== d.club) return [255, 175, 30, 8];
+        return [255, 175, 30, Math.round(48 * dimFactor)];
+      },
+      parameters: {
+        blendFunc: [770, 1]
+      },
+      transitions: {
+        getRadius: 300,
+        getFillColor: 300
+      },
+      onHover: handleHover,
+      onClick: info => {
+        if (info.object) {
+          isolatedClub = (isolatedClub === info.object.club) ? null : info.object.club;
+          document.getElementById('filterBadge').style.display = isolatedClub ? 'flex' : 'none';
+          document.getElementById('filterName').textContent = isolatedClub || '';
+          renderYear(currentYear);
+        }
+      }
+    }));
+
+    layers.push(new deck.ScatterplotLayer({
+      id: 'club-cores',
+      data: activeClubs,
+      pickable: false,
+      stroked: false,
+      filled: true,
+      radiusUnits: 'meters',
+      getPosition: d => [d.lng, d.lat],
+      getRadius: d => (isolatedClub && isolatedClub !== d.club) ? 1000 : 3200,
+      getFillColor: d => {
+        if (isolatedClub && isolatedClub !== d.club) return [255, 248, 220, 25];
+        return [255, 248, 220, Math.round(240 * dimFactor)];
+      },
+      parameters: {
+        blendFunc: [770, 1]
+      },
+      transitions: {
+        getRadius: 300,
+        getFillColor: 300
+      }
+    }));
+
+    deckOverlay.setProps({ layers });
+  }
+
+  function handleHover({ object, x, y }) {
+    const tooltip = document.getElementById('tooltip');
+    if (!object) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const seasonsUpToNow = object.seasons.filter(s => s <= currentYear).length;
+    tooltip.style.display = 'block';
+    tooltip.style.left = `${x + 14}px`;
+    tooltip.style.top = `${y + 14}px`;
+    tooltip.innerHTML = `<strong style="color:#fbbf24">${object.club}</strong><br/>
+      <span style="color:#94a3b8">${object.stadium}</span><br/>
+      Top-flight seasons by ${currentYear}: <b>${seasonsUpToNow}</b>`;
+  }
+
+  function clearFilter() {
+    isolatedClub = null;
+    document.getElementById('filterBadge').style.display = 'none';
+    renderYear(currentYear);
+  }
+
+  function setYear(yr) {
+    renderYear(yr);
+  }
+
+  function togglePlay() {
+    isPlaying = !isPlaying;
+    document.getElementById('playBtn').textContent = isPlaying ? '❚❚ Pause' : '▶ Play';
+    if (isPlaying) {
+      if (currentYear >= 2026) currentYear = 1887;
+      playInterval = setInterval(() => {
+        if (currentYear >= 2026) {
+          togglePlay();
+          return;
+        }
+        renderYear(currentYear + 1);
+      }, speedMs);
+    } else {
+      clearInterval(playInterval);
+    }
+  }
+
+  function cycleSpeed() {
+    if (speedMs === 450) { speedMs = 200; speedLabel = "2.5x"; }
+    else if (speedMs === 200) { speedMs = 90; speedLabel = "5x"; }
+    else { speedMs = 450; speedLabel = "1x"; }
+    document.getElementById('speedBtn').textContent = speedLabel;
+    if (isPlaying) {
+      clearInterval(playInterval);
+      isPlaying = false;
+      togglePlay();
+    }
+  }
+</script>
+</body>
+</html>

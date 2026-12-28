@@ -1,0 +1,43 @@
+# English Top-Flight Football Lights (1888–2027)
+
+An interactive, year-by-year geospatial visualization of every club to play in the English top flight from the inaugural 1888–89 Football League season through the 2026–27 Premier League season.
+
+## Quick Start
+
+This project uses [`uv`](https://docs.astral.sh/uv/) for dependency management.
+
+1. **Install dependencies:**
+   ```bash
+   uv sync
+   ```
+
+2. **Generate the dataset (`clubs.json`):**
+   ```bash
+   uv run python build_data.py
+   ```
+   This downloads historical match records from `engsoccerdata` (1888–2025), patches recent seasons (2025/26–2026/27) from `football-data.co.uk`, normalizes historical club names, attaches chronological stadium coordinates, and writes `clubs.json`.
+
+3. **Start a local web server:**
+   ```bash
+   uv run python -m http.server 8000
+   ```
+
+4. **Open in your browser:**
+   Navigate to `http://localhost:8000` and click **Play**.
+
+## Features
+- **Additive Glowing City Lights:** Overlapping clubs in London, Manchester, Liverpool, Birmingham, and Sheffield combine into brighter hotspots and dim upon relegation.
+- **Historical Stadium Relocations:** Dots smoothly animate across cities in the exact season clubs moved grounds (e.g., Woolwich → Highbury → Emirates, Hyde Road → Maine Road → Etihad, Goodison Park → Hill Dickinson Stadium).
+- **WWI & WWII Suspension States:** Automatically dims the map during 1915–1918 and 1939–1945 with historical banners.
+- **Interactive Controls:** Play/pause timeline scrubber, playback speeds (`1x`, `2.5x`, `5x`), era jump shortcuts, hover tooltips, and click-to-isolate club filtering.
+
+## Data Sources & Acknowledgements
+
+- **Historical Match Data (1888–2025):** [engsoccerdata](https://github.com/jalapic/engsoccerdata) (`england.csv`) — curated historical English football league results.
+- **Recent Seasons (2025/26–2026/27):** [Football-Data.co.uk](https://www.football-data.co.uk/) — Premier League CSV match datasets.
+- **Map Boundaries:** [UK-GeoJSON](https://github.com/martinjc/UK-GeoJSON) (`lad.json`) — local authority district boundaries filtered to England and Wales.
+- **Basemap & Visualization:** [MapLibre GL JS](https://maplibre.org/), [Carto Dark Matter](https://carto.com/basemaps/), and [deck.gl](https://deck.gl/).
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
