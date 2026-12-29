@@ -35,7 +35,7 @@ This project uses [`uv`](https://docs.astral.sh/uv/) for dependency management.
    ```bash
    uv run python build_data.py
    ```
-   This downloads historical match records from `engsoccerdata` (1888–2025), patches recent seasons (2025/26–2026/27) from `football-data.co.uk`, normalizes historical club names, attaches chronological stadium coordinates, and writes `clubs.json`.
+   This downloads historical match records from `engsoccerdata` (1888–2025), fills the 2022/23 gap and patches recent seasons (2025/26–2026/27) from `football-data.co.uk`, normalizes historical club names, attaches chronological stadium coordinates, and validates season coverage before writing `clubs.json`.
 
 3. **Start a local web server:**
    ```bash
@@ -44,6 +44,16 @@ This project uses [`uv`](https://docs.astral.sh/uv/) for dependency management.
 
 4. **Open in your browser:**
    Navigate to `http://localhost:8000` and click **Play**.
+
+## Data checks
+
+Run the offline coverage and promotion/relegation regression tests against the checked-in dataset:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The generator rejects missing non-war seasons and incorrect Premier League club counts before replacing the dataset.
 
 ## Features
 - **Additive Glowing City Lights:** Overlapping clubs in London, Manchester, Liverpool, Birmingham, and Sheffield combine into brighter hotspots and dim upon relegation.
@@ -54,7 +64,7 @@ This project uses [`uv`](https://docs.astral.sh/uv/) for dependency management.
 ## Data Sources & Acknowledgements
 
 - **Historical Match Data (1888–2025):** [engsoccerdata](https://github.com/jalapic/engsoccerdata) (`england.csv`) — curated historical English football league results.
-- **Recent Seasons (2025/26–2026/27):** [Football-Data.co.uk](https://www.football-data.co.uk/) — Premier League CSV match datasets.
+- **Supplemental Seasons (2022/23, 2025/26–2026/27):** [Football-Data.co.uk](https://www.football-data.co.uk/) — Premier League CSV match datasets.
 - **Map Boundaries:** [UK-GeoJSON](https://github.com/martinjc/UK-GeoJSON) (`lad.json`) — local authority district boundaries filtered to England and Wales.
 - **Basemap & Visualization:** [MapLibre GL JS](https://maplibre.org/), [Carto Dark Matter](https://carto.com/basemaps/), and [deck.gl](https://deck.gl/).
 

@@ -1,6 +1,8 @@
 import json
 import pandas as pd
 
+from validate_data import validate_season_coverage
+
 # 1. Fetch Historical Data (1888 - 2024/25)
 ENG_SOCCER_URL = "https://raw.githubusercontent.com/jalapic/engsoccerdata/master/data-raw/england.csv"
 print("Fetching engsoccerdata...")
@@ -13,8 +15,9 @@ for season, group in top_flight.groupby("Season"):
     teams = set(group["home"].dropna().unique()).union(set(group["visitor"].dropna().unique()))
     seasons_map[int(season)] = list(teams)
 
-# 2. Patch Recent Seasons (2025/26 & 2026/27) from Football-Data.co.uk
+# 2. Fill the 2022/23 historical gap and patch recent seasons from Football-Data.co.uk
 recent_urls = {
+    2022: "https://www.football-data.co.uk/mmz4281/2223/E0.csv",
     2025: "https://www.football-data.co.uk/mmz4281/2526/E0.csv",
     2026: "https://www.football-data.co.uk/mmz4281/2627/E0.csv"
 }
@@ -51,6 +54,7 @@ NAME_NORMALIZATION = {
     "Hull": "Hull City",
     "Ipswich": "Ipswich Town",
     "Leeds": "Leeds United",
+    "Leicester": "Leicester City",
     "Newcastle": "Newcastle United",
     "Tottenham": "Tottenham Hotspur",
     "West Ham": "West Ham United"
@@ -233,6 +237,7 @@ for team in sorted(missing_coords):
     print(f"MISSING COORDS FOR: {team}")
 
 output = sorted(list(clubs_dict.values()), key=lambda x: x["club"])
+validate_season_coverage(output)
 
 with open("clubs.json", "w", encoding="utf-8") as f:
     json.dump(output, f, indent=2)
