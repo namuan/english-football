@@ -185,6 +185,13 @@
     "venues": [
       {
         "from": 1888,
+        "to": 1896,
+        "lat": 52.5149,
+        "lng": -1.9039,
+        "stadium": "Wellington Road, Perry Barr"
+      },
+      {
+        "from": 1897,
         "to": 2099,
         "lat": 52.5092,
         "lng": -1.8848,
