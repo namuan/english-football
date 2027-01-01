@@ -67,6 +67,13 @@ STADIUM_HISTORY = {
         {"from": 1913, "to": 2005, "lat": 51.5550, "lng": -0.1086, "stadium": "Highbury"},
         {"from": 2006, "to": 2099, "lat": 51.5549, "lng": -0.1084, "stadium": "Emirates Stadium"}
     ],
+    # Villa moved on 17 April 1897. The season-level map uses Wellington Road
+    # through 1896/97 and Villa Park from the first full season, 1897/98.
+    # Approximate historic ground location (see README for sources).
+    "Aston Villa": [
+        {"from": 1888, "to": 1896, "lat": 52.5149, "lng": -1.9039, "stadium": "Wellington Road, Perry Barr"},
+        {"from": 1897, "to": 2099, "lat": 52.5092, "lng": -1.8848, "stadium": "Villa Park"}
+    ],
     "Bolton Wanderers": [
         {"from": 1888, "to": 1894, "lat": 53.5714, "lng": -2.4186, "stadium": "Pike's Lane"},
         {"from": 1895, "to": 1996, "lat": 53.5683, "lng": -2.4164, "stadium": "Burnden Park"},
@@ -164,7 +171,6 @@ STADIUM_HISTORY = {
 SINGLE_VENUES = {
     "Accrington": {"lat": 53.7586, "lng": -2.3711, "stadium": "Thorneyholme Road"},
     "AFC Bournemouth": {"lat": 50.7352, "lng": -1.8383, "stadium": "Dean Court"},
-    "Aston Villa": {"lat": 52.5092, "lng": -1.8848, "stadium": "Villa Park"},
     "Barnsley": {"lat": 53.5522, "lng": -1.4675, "stadium": "Oakwell"},
     "Birmingham City": {"lat": 52.4756, "lng": -1.8682, "stadium": "St Andrew's"},
     "Blackburn Rovers": {"lat": 53.7286, "lng": -2.4892, "stadium": "Ewood Park"},

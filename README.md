@@ -61,6 +61,14 @@ The generator rejects missing non-war seasons and incorrect Premier League club 
 - **WWI & WWII Suspension States:** Automatically dims the map during 1915–1918 and 1939–1945 with historical banners.
 - **Interactive Controls:** Play/pause timeline scrubber, playback speeds (`1x`, `2.5x`, `5x`), era jump shortcuts, hover tooltips, and click-to-isolate club filtering.
 
+## Aston Villa's historic ground
+
+Aston Villa played at Wellington Road in Perry Barr in the inaugural 1888–89 season and officially moved to Villa Park on 17 April 1897. The map shows one venue per season: for this mid-season move, it uses the ground at the start of the season (Wellington Road through 1896–97, Villa Park from 1897–98). The former ground's pin is approximate.
+
+- [Birchfield Heritage Trail](https://birchfield.org.uk/heritage-trail/) — original site, now Leslie and Willmore Roads.
+- [Aston Villa's heritage timeline](https://s3.eu-west-1.amazonaws.com/gc-media-assets.gc.avfcservices.co.uk/6450db80-f650-11ec-928d-3b29163abbc6.pdf#page=10) — official move date.
+- [Wellington Road location and historic map](https://en.wikipedia.org/wiki/Wellington_Road_(Perry_Barr)) — approximate coordinates.
+
 ## Data Sources & Acknowledgements
 
 - **Historical Match Data (1888–2025):** [engsoccerdata](https://github.com/jalapic/engsoccerdata) (`england.csv`) — curated historical English football league results.
