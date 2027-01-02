@@ -74,6 +74,10 @@ STADIUM_HISTORY = {
         {"from": 1888, "to": 1896, "lat": 52.5149, "lng": -1.9039, "stadium": "Wellington Road, Perry Barr"},
         {"from": 1897, "to": 2099, "lat": 52.5092, "lng": -1.8848, "stadium": "Villa Park"}
     ],
+    "Blackburn Rovers": [
+        {"from": 1888, "to": 1889, "lat": 53.7536, "lng": -2.5042, "stadium": "Leamington Road"},
+        {"from": 1890, "to": 2099, "lat": 53.7286, "lng": -2.4892, "stadium": "Ewood Park"}
+    ],
     "Bolton Wanderers": [
         {"from": 1888, "to": 1894, "lat": 53.5714, "lng": -2.4186, "stadium": "Pike's Lane"},
         {"from": 1895, "to": 1996, "lat": 53.5683, "lng": -2.4164, "stadium": "Burnden Park"},
@@ -132,6 +136,10 @@ STADIUM_HISTORY = {
         {"from": 1888, "to": 1992, "lat": 51.4839, "lng": -0.0558, "stadium": "The Old Den"},
         {"from": 1993, "to": 2099, "lat": 51.4859, "lng": -0.0509, "stadium": "The Den"}
     ],
+    "Notts County": [
+        {"from": 1888, "to": 1909, "lat": 52.9368, "lng": -1.1332, "stadium": "Trent Bridge Cricket Ground"},
+        {"from": 1910, "to": 2099, "lat": 52.9425, "lng": -1.1372, "stadium": "Meadow Lane"}
+    ],
     "Reading": [
         {"from": 1888, "to": 1997, "lat": 51.4561, "lng": -0.9961, "stadium": "Elm Park"},
         {"from": 1998, "to": 2099, "lat": 51.4222, "lng": -0.9828, "stadium": "Select Car Leasing Stadium"}
@@ -153,6 +161,10 @@ STADIUM_HISTORY = {
         {"from": 1888, "to": 2004, "lat": 51.6131, "lng": -3.9531, "stadium": "Vetch Field"},
         {"from": 2005, "to": 2099, "lat": 51.6422, "lng": -3.9351, "stadium": "Swansea.com Stadium"}
     ],
+    "West Bromwich Albion": [
+        {"from": 1888, "to": 1899, "lat": 52.5237, "lng": -1.9902, "stadium": "Stoney Lane"},
+        {"from": 1900, "to": 2099, "lat": 52.5092, "lng": -1.9639, "stadium": "The Hawthorns"}
+    ],
     "West Ham United": [
         {"from": 1888, "to": 2015, "lat": 51.5319, "lng": 0.0394, "stadium": "Boleyn Ground (Upton Park)"},
         {"from": 2016, "to": 2099, "lat": 51.5387, "lng": -0.0166, "stadium": "London Stadium"}
@@ -164,6 +176,10 @@ STADIUM_HISTORY = {
     "Wimbledon": [
         {"from": 1888, "to": 1990, "lat": 51.4342, "lng": -0.1867, "stadium": "Plough Lane"},
         {"from": 1991, "to": 2003, "lat": 51.3983, "lng": -0.0856, "stadium": "Selhurst Park"}
+    ],
+    "Wolverhampton Wanderers": [
+        {"from": 1888, "to": 1888, "lat": 52.5684, "lng": -2.1254, "stadium": "Dudley Road"},
+        {"from": 1889, "to": 2099, "lat": 52.5903, "lng": -2.1303, "stadium": "Molineux"}
     ]
 }
 
@@ -173,7 +189,6 @@ SINGLE_VENUES = {
     "AFC Bournemouth": {"lat": 50.7352, "lng": -1.8383, "stadium": "Dean Court"},
     "Barnsley": {"lat": 53.5522, "lng": -1.4675, "stadium": "Oakwell"},
     "Birmingham City": {"lat": 52.4756, "lng": -1.8682, "stadium": "St Andrew's"},
-    "Blackburn Rovers": {"lat": 53.7286, "lng": -2.4892, "stadium": "Ewood Park"},
     "Blackpool": {"lat": 53.8047, "lng": -3.0481, "stadium": "Bloomfield Road"},
     "Bradford City": {"lat": 53.8042, "lng": -1.7590, "stadium": "Valley Parade"},
     "Bradford Park Avenue": {"lat": 53.7819, "lng": -1.7711, "stadium": "Park Avenue"},
@@ -198,7 +213,6 @@ SINGLE_VENUES = {
     "Northampton Town": {"lat": 52.2353, "lng": -0.9333, "stadium": "County Ground"},
     "Norwich City": {"lat": 52.6222, "lng": 1.3092, "stadium": "Carrow Road"},
     "Nottingham Forest": {"lat": 52.9400, "lng": -1.1328, "stadium": "City Ground"},
-    "Notts County": {"lat": 52.9425, "lng": -1.1372, "stadium": "Meadow Lane"},
     "Oldham Athletic": {"lat": 53.5553, "lng": -2.1286, "stadium": "Boundary Park"},
     "Oxford United": {"lat": 51.7164, "lng": -1.2081, "stadium": "Manor Ground"},
     "Portsmouth": {"lat": 50.7964, "lng": -1.0639, "stadium": "Fratton Park"},
@@ -209,8 +223,6 @@ SINGLE_VENUES = {
     "Swindon Town": {"lat": 51.5644, "lng": -1.7706, "stadium": "County Ground"},
     "Tottenham Hotspur": {"lat": 51.6042, "lng": -0.0662, "stadium": "White Hart Lane / THS"},
     "Watford": {"lat": 51.6499, "lng": -0.4015, "stadium": "Vicarage Road"},
-    "West Bromwich Albion": {"lat": 52.5092, "lng": -1.9639, "stadium": "The Hawthorns"},
-    "Wolverhampton Wanderers": {"lat": 52.5903, "lng": -2.1303, "stadium": "Molineux"}
 }
 
 # 6. Aggregate Seasons & Venues per Club

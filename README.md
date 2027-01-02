@@ -69,6 +69,25 @@ Aston Villa played at Wellington Road in Perry Barr in the inaugural 1888–89 s
 - [Aston Villa's heritage timeline](https://s3.eu-west-1.amazonaws.com/gc-media-assets.gc.avfcservices.co.uk/6450db80-f650-11ec-928d-3b29163abbc6.pdf#page=10) — official move date.
 - [Wellington Road location and historic map](https://en.wikipedia.org/wiki/Wellington_Road_(Perry_Barr)) — approximate coordinates.
 
+## Other founding-club grounds
+
+Four more inaugural Football League clubs have their original grounds represented. The ground shown is the primary home for the season; historic sites that have since been redeveloped use approximate coordinates.
+
+| Club | Original ground in the map | First season at later ground |
+| --- | --- | --- |
+| Wolverhampton Wanderers | Dudley Road (1888–89) | Molineux, 1889–90 |
+| Blackburn Rovers | Leamington Road (1888–89 to 1889–90) | Ewood Park, 1890–91 |
+| West Bromwich Albion | Stoney Lane (1888–89 to 1899–1900) | The Hawthorns, 1900–01 |
+| Notts County | Trent Bridge Cricket Ground (1888–89 to 1909–10) | Meadow Lane, 1910–11 |
+
+Notts County used other venues for some fixtures when cricket was using Trent Bridge; the season-level map shows its main ground rather than every individual fixture.
+
+Sources:
+- [Wolves' inaugural match programme](https://www.wolves.co.uk/news/features/20200823-inside-the-museum-first-match-programme/) and [Dudley Road location](https://en.wikipedia.org/wiki/Dudley_Road).
+- [Blackburn's Ewood Park history](https://images.gc.roversservices.co.uk/9986d2b0-9fa7-11f0-a3bb-db373b9c8b6e.pdf#page=13) and [Leamington Road location](https://en.wikipedia.org/wiki/Leamington_Road), checked against the [historical ground map](https://oldvelodromes.co.uk/HTML%20tracks/823.html).
+- [Black Country derby history](https://www.wolves.co.uk/news/features/20240124-old-gold-ten-moments-that-define-the-black-country-derby/) and [Stoney Lane location](https://en.wikipedia.org/wiki/Stoney_Lane).
+- [Trent Bridge history](https://www.trentbridge.co.uk/news/2018/january/when-trent-bridge-hosted-notts-countys-first-ever-football-league-game-and-derby-matches-against-forest.html) and [cricket ground coordinates](https://www.latlong.net/place/trent-bridge-cricket-ground-nottingham-uk-31695.html).
+
 ## Data Sources & Acknowledgements
 
 - **Historical Match Data (1888–2025):** [engsoccerdata](https://github.com/jalapic/engsoccerdata) (`england.csv`) — curated historical English football league results.
