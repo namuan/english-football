@@ -405,6 +405,13 @@
     "venues": [
       {
         "from": 1888,
+        "to": 1889,
+        "lat": 53.7536,
+        "lng": -2.5042,
+        "stadium": "Leamington Road"
+      },
+      {
+        "from": 1890,
         "to": 2099,
         "lat": 53.7286,
         "lng": -2.4892,
@@ -2563,6 +2570,13 @@
     "venues": [
       {
         "from": 1888,
+        "to": 1909,
+        "lat": 52.9368,
+        "lng": -1.1332,
+        "stadium": "Trent Bridge Cricket Ground"
+      },
+      {
+        "from": 1910,
         "to": 2099,
         "lat": 52.9425,
         "lng": -1.1372,
@@ -3421,6 +3435,13 @@
     "venues": [
       {
         "from": 1888,
+        "to": 1899,
+        "lat": 52.5237,
+        "lng": -1.9902,
+        "stadium": "Stoney Lane"
+      },
+      {
+        "from": 1900,
         "to": 2099,
         "lat": 52.5092,
         "lng": -1.9639,
@@ -3669,6 +3690,13 @@
     "venues": [
       {
         "from": 1888,
+        "to": 1888,
+        "lat": 52.5684,
+        "lng": -2.1254,
+        "stadium": "Dudley Road"
+      },
+      {
+        "from": 1889,
         "to": 2099,
         "lat": 52.5903,
         "lng": -2.1303,
